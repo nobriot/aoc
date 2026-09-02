@@ -17,7 +17,7 @@ fn solve_part_1(codes: &Codes) -> Option<usize> {
 
 fn solve_part_2(codes: &Codes) -> Option<usize> {
     None
-    //Some(codes.solve_part_2())
+    // Some(codes.solve_part_2())
 }
 
 #[derive(Debug)]
@@ -26,14 +26,9 @@ pub struct Codes<'a> {
 }
 
 impl<'a> Codes<'a> {
-    const NUM_KEYPAD: [&'a [char]; 4] = [
-        &['7', '8', '9'],
-        &['4', '5', '6'],
-        &['1', '2', '3'],
-        &[' ', '0', 'A'],
-    ];
-
     const ARROW_KEYPAD: [&'a [char]; 2] = [&[' ', '^', 'A'], &['<', 'v', '>']];
+    const NUM_KEYPAD: [&'a [char]; 4] =
+        [&['7', '8', '9'], &['4', '5', '6'], &['1', '2', '3'], &[' ', '0', 'A']];
 
     pub fn from_str(input: &'a str) -> Self {
         let codes = input.lines().collect();
@@ -64,11 +59,11 @@ impl<'a> Codes<'a> {
         let mut shortest = 0;
         let mut shortest_length = codes[0].len();
         codes.iter().enumerate().for_each(|(i, a)| {
-            if a.len() < shortest_length {
-                shortest = i;
-                shortest_length = a.len();
-            }
-        });
+                                    if a.len() < shortest_length {
+                                        shortest = i;
+                                        shortest_length = a.len();
+                                    }
+                                });
 
         codes.retain(|c| c.len() == shortest_length);
     }
@@ -123,19 +118,15 @@ impl<'a> Codes<'a> {
     }
 
     pub fn iterate_keypad(keypad: &[&[char]], codes: Vec<String>, i: usize) -> Vec<String> {
-        println!(
-            "Iterating keypad: {} - size of the codes {}",
-            i,
-            codes.len()
-        );
+        println!("Iterating keypad: {} - size of the codes {}", i, codes.len());
 
         if i == 0 {
             return codes;
         }
         let mut new_codes: Vec<String> = Vec::new();
         codes.iter().for_each(|c| {
-            new_codes.append(&mut Self::solve_keypad(keypad, c));
-        });
+                        new_codes.append(&mut Self::solve_keypad(keypad, c));
+                    });
         Self::keep_shortest(&mut new_codes);
         new_codes.drain(1..);
         new_codes = Self::iterate_keypad(keypad, new_codes, i - 1);
@@ -147,7 +138,7 @@ impl<'a> Codes<'a> {
         let mut combinations: Vec<String> = Vec::new();
 
         for key in keys.chars() {
-            //println!("key: {}", key);
+            // println!("key: {}", key);
             let target = Self::find_char(keypad, key).unwrap();
             // println!("target: {:?}", target);
             let paths = Self::generate_paths(keypad, position, target);
@@ -161,15 +152,13 @@ impl<'a> Codes<'a> {
             } else {
                 for combination in combinations {
                     for path in &paths {
-                        new_combinations.push(format!(
-                            "{}{}A",
-                            combination,
-                            path.iter().collect::<String>()
-                        ));
+                        new_combinations.push(format!("{}{}A",
+                                                      combination,
+                                                      path.iter().collect::<String>()));
                     }
                 }
             }
-            //println!("New combinations: {:?}", new_combinations);
+            // println!("New combinations: {:?}", new_combinations);
             position = target;
             combinations = new_combinations;
         }
@@ -177,11 +166,10 @@ impl<'a> Codes<'a> {
         combinations
     }
 
-    pub fn generate_paths(
-        keypad: &[&[char]],
-        from: (isize, isize),
-        to: (isize, isize),
-    ) -> Vec<Vec<char>> {
+    pub fn generate_paths(keypad: &[&[char]],
+                          from: (isize, isize),
+                          to: (isize, isize))
+                          -> Vec<Vec<char>> {
         let position = from;
         let target = to;
 
@@ -215,39 +203,38 @@ impl<'a> Codes<'a> {
                             if target.is_none() || target.unwrap() == ' ' {
                                 continue 'p_loop;
                             }
-                        }
+                        },
                         '^' => {
                             c_pos.0 -= 1;
                             let target = Self::at(keypad, c_pos.0, c_pos.1);
                             if target.is_none() || target.unwrap() == ' ' {
                                 continue 'p_loop;
                             }
-                        }
+                        },
                         '<' => {
                             c_pos.1 -= 1;
                             let target = Self::at(keypad, c_pos.0, c_pos.1);
                             if target.is_none() || target.unwrap() == ' ' {
                                 continue 'p_loop;
                             }
-                        }
+                        },
                         '>' => {
                             c_pos.1 += 1;
                             let target = Self::at(keypad, c_pos.0, c_pos.1);
                             if target.is_none() || target.unwrap() == ' ' {
                                 continue 'p_loop;
                             }
-                        }
+                        },
                         _ => panic!("Unexpected char"),
                     }
                 }
             }
             let mut char_path = Vec::new();
-            path.iter()
-                .for_each(|s| char_path.append(&mut s.chars().collect::<Vec<char>>()));
+            path.iter().for_each(|s| char_path.append(&mut s.chars().collect::<Vec<char>>()));
             valid_paths.push(char_path);
         }
-        //valid_paths.sort();
-        //valid_paths.dedup();
+        // valid_paths.sort();
+        // valid_paths.dedup();
         valid_paths
     }
 }

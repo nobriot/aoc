@@ -42,7 +42,7 @@ fn compute_enabled_multiplications(input: &str) -> usize {
                 total += compute_multiplications(&input[start..(start + stop)]);
                 start += stop;
                 stop = input.len() - start;
-            }
+            },
             Enablement::Dont => {
                 let pos = &input[start..].find("do()");
                 if let Some(p) = pos {
@@ -52,7 +52,7 @@ fn compute_enabled_multiplications(input: &str) -> usize {
                 // println!("Skipping from {start} to {}", start + stop);
                 start += stop;
                 stop = input.len() - start;
-            }
+            },
         }
     }
 

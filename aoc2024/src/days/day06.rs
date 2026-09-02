@@ -1,16 +1,15 @@
-use std::collections::HashSet;
-
 use crate::input;
+use std::collections::HashSet;
 
 pub fn solve() -> (Option<usize>, Option<usize>) {
     let input = input::DAY_6_INPUT;
     let grid = Grid::from_str(input);
 
     let part_1_total = solve_part_1(&grid);
-    //println!("Part 1 Result: {part_1_total}");
+    // println!("Part 1 Result: {part_1_total}");
 
     let part_2_total: usize = solve_part_2(&grid);
-    //println!("Part 2 Result: {part_2_total}");
+    // println!("Part 2 Result: {part_2_total}");
 
     (Some(part_1_total), Some(part_2_total))
 }
@@ -27,15 +26,14 @@ fn solve_part_2(grid: &Grid) -> usize {
     // println!("The grid is {} squares", area);
 
     let obstacle_positions = grid.get_char_positions('.');
-    /*
-    let g1 = grid.get_char_positions('^');
-    let o1 = grid.get_char_positions('#');
-     println!(
-        "There are {} possible obstacles ({} {})",
-        obstacle_positions.len(),
-        g1.len(),
-        o1.len()
-    );*/
+    // let g1 = grid.get_char_positions('^');
+    // let o1 = grid.get_char_positions('#');
+    // println!(
+    // "There are {} possible obstacles ({} {})",
+    // obstacle_positions.len(),
+    // g1.len(),
+    // o1.len()
+    // );
 
     let mut stuck_count = 0;
     for (l, p) in obstacle_positions {
@@ -108,6 +106,7 @@ impl Grid {
         }
         area
     }
+
     fn get_char_positions(&self, c: char) -> Vec<(usize, usize)> {
         let mut positions = Vec::new();
         for (l, line) in self.data.iter().by_ref().enumerate() {
@@ -142,10 +141,10 @@ impl Direction {
 
 #[derive(Debug)]
 struct Guard {
-    line: usize,
-    pos: usize,
-    dir: Direction,
-    visited: HashSet<(usize, usize)>,
+    line:      usize,
+    pos:       usize,
+    dir:       Direction,
+    visited:   HashSet<(usize, usize)>,
     obstacles: HashSet<(usize, usize, Direction)>,
 }
 
@@ -156,52 +155,44 @@ impl Guard {
             let (line, pos) = opt.unwrap();
             let mut visited = HashSet::new();
             visited.insert((line, pos));
-            return Some(Self {
-                line,
-                pos,
-                dir: Direction::Up,
-                visited,
-                obstacles: HashSet::new(),
-            });
+            return Some(Self { line,
+                               pos,
+                               dir: Direction::Up,
+                               visited,
+                               obstacles: HashSet::new() });
         }
         let opt = grid.find_char('>');
         if opt.is_some() {
             let (line, pos) = opt.unwrap();
             let mut visited = HashSet::new();
             visited.insert((line, pos));
-            return Some(Self {
-                line,
-                pos,
-                dir: Direction::Right,
-                visited,
-                obstacles: HashSet::new(),
-            });
+            return Some(Self { line,
+                               pos,
+                               dir: Direction::Right,
+                               visited,
+                               obstacles: HashSet::new() });
         }
         let opt = grid.find_char('v');
         if opt.is_some() {
             let (line, pos) = opt.unwrap();
             let mut visited = HashSet::new();
             visited.insert((line, pos));
-            return Some(Self {
-                line,
-                pos,
-                dir: Direction::Down,
-                visited,
-                obstacles: HashSet::new(),
-            });
+            return Some(Self { line,
+                               pos,
+                               dir: Direction::Down,
+                               visited,
+                               obstacles: HashSet::new() });
         }
         let opt = grid.find_char('<');
         if opt.is_some() {
             let (line, pos) = opt.unwrap();
             let mut visited = HashSet::new();
             visited.insert((line, pos));
-            return Some(Self {
-                line,
-                pos,
-                dir: Direction::Left,
-                visited,
-                obstacles: HashSet::new(),
-            });
+            return Some(Self { line,
+                               pos,
+                               dir: Direction::Left,
+                               visited,
+                               obstacles: HashSet::new() });
         }
         None
     }
@@ -233,14 +224,14 @@ impl Guard {
                     self.obstacles.insert((l, p, self.dir));
                     self.dir.turn_right();
                     self.walk(grid)
-                }
+                },
                 _ => {
                     self.line = l;
                     self.pos = p;
                     self.visited.insert((self.line, self.pos));
                     // Slick =)
                     Some(self.walk(grid)? + 1)
-                }
+                },
             },
             None => Some(0),
         }

@@ -7,6 +7,6 @@ pub const DAY_6_INPUT: &str = include_str!("day06.txt");
 pub const DAY_7_INPUT: &str = include_str!("day07.txt");
 pub const DAY_8_INPUT: &str = include_str!("day08.txt");
 pub const DAY_9_INPUT: &str = include_str!("day09.txt");
-pub const DAY_10_INPUT: &str = include_str!("day10.txt");
+pub const DAY_10_INPUT: &str = include_str!("day10-t.txt");
 // pub const DAY_11_INPUT: &str = include_str!("day11.txt");
 // pub const DAY_12_INPUT: &str = include_str!("day12.txt");

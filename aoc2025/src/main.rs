@@ -1,5 +1,5 @@
-use aoc2025::days;
 use aoc_macros::solve_days;
+use aoc2025::days;
 use clap::Parser;
 
 #[derive(Parser, Debug)]
@@ -15,5 +15,5 @@ fn main() {
     let args = Args::parse();
 
     // Solve the requested days in argument
-    solve_days!(1, 9, args);
+    solve_days!(1, 10, args);
 }

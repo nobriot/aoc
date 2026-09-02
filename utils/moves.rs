@@ -1,7 +1,6 @@
 use super::direction::Direction;
 
 /// Move sequence, used in particular for 2-d navigation puzzles
-///
 pub struct Moves {
     pub moves: Vec<Direction>,
 }

@@ -46,8 +46,8 @@ fn solve_part_1(ranges: &Vec<(usize, usize)>) -> Option<usize> {
 }
 
 fn solve_part_2(ranges: &Vec<(usize, usize)>) -> Option<usize> {
-    // Hmm is there something better here than find all possible divisors of the number
-    // of digits and check them all ?
+    // Hmm is there something better here than find all possible divisors of the
+    // number of digits and check them all ?
     //
     let mut invalid_ids = 0;
 
@@ -75,7 +75,8 @@ fn solve_part_2(ranges: &Vec<(usize, usize)>) -> Option<usize> {
                     }
                 }
 
-                // If we got here without hitting one of the continues, all subgroups are equal
+                // If we got here without hitting one of the continues, all
+                // subgroups are equal
                 invalid_ids += i;
                 continue 'number;
             }

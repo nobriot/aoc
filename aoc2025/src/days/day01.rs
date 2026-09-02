@@ -4,18 +4,16 @@ const MAX_ANGLE: isize = 100;
 
 #[derive(Debug, Copy, Clone, Default)]
 pub struct Dial {
-    pub angle: isize,
+    pub angle:        isize,
     pub exact_zeroes: usize,
-    pub any_zeroes: usize,
+    pub any_zeroes:   usize,
 }
 
 impl Dial {
     pub fn new() -> Self {
-        Self {
-            angle: 50,
-            exact_zeroes: 0,
-            any_zeroes: 0,
-        }
+        Self { angle:        50,
+               exact_zeroes: 0,
+               any_zeroes:   0, }
     }
 
     pub fn update(&mut self, movement: isize) {

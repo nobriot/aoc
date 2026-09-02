@@ -24,9 +24,9 @@ fn solve_part_2(equations: &Equations) -> Option<usize> {
 #[derive(Debug, Clone)]
 struct Equation {
     /// A (X1, Y1)
-    a: (isize, isize),
+    a:     (isize, isize),
     /// B (X2, Y2)
-    b: (isize, isize),
+    b:     (isize, isize),
     /// Prize (Px, Py)
     prize: (isize, isize),
 }
@@ -51,11 +51,10 @@ impl Equation {
     ///     => X1.Py = Px.Y1 + B ( -X2.Y1  + Y2.X1)
     ///     => X1.Py - Px.Y1 =  B ( -X2.Y1  + Y2.X1)
     ///     => (X1.Py - Px.Y1) / ( -X2.Y1  + Y2.X1) = B
-    ///
     #[allow(non_snake_case)]
     pub fn solve_less_than_100(&self) -> Option<(usize, usize)> {
         let B = (self.a.0 * self.prize.1 - self.prize.0 * self.a.1)
-            / (self.b.1 * self.a.0 - self.a.1 * self.b.0);
+                / (self.b.1 * self.a.0 - self.a.1 * self.b.0);
         let A = (self.prize.0 - self.b.0 * B) / self.a.0;
 
         // Number of presses has to be positive
@@ -68,8 +67,9 @@ impl Equation {
             return None;
         }
 
-        // divisions can also give some possible solutions due to rounding errors with isize types.
-        // Discard solutions if they do not add up to the result
+        // divisions can also give some possible solutions due to rounding
+        // errors with isize types. Discard solutions if they do not add
+        // up to the result
         if self.prize.0 != A * self.a.0 + B * self.b.0 {
             return None;
         }
@@ -80,13 +80,11 @@ impl Equation {
         Some((A as usize, B as usize))
     }
 
-    /// Kind of the same as solve_less_than_100, just modifying contraints and prize value
+    /// Kind of the same as solve_less_than_100, just modifying contraints and
+    /// prize value
     #[allow(non_snake_case)]
     pub fn solve_part_2(&self) -> Option<(usize, usize)> {
-        let prize = (
-            self.prize.0 + Self::CALIBRATION,
-            self.prize.1 + Self::CALIBRATION,
-        );
+        let prize = (self.prize.0 + Self::CALIBRATION, self.prize.1 + Self::CALIBRATION);
 
         let B =
             (self.a.0 * prize.1 - prize.0 * self.a.1) / (self.b.1 * self.a.0 - self.a.1 * self.b.0);
@@ -98,8 +96,9 @@ impl Equation {
             return None;
         }
 
-        // divisions can also give some possible solutions due to rounding errors with isize types.
-        // Discard solutions if they do not add up to the result
+        // divisions can also give some possible solutions due to rounding
+        // errors with isize types. Discard solutions if they do not add
+        // up to the result
         if prize.0 != A * self.a.0 + B * self.b.0 {
             return None;
         }
@@ -147,11 +146,9 @@ impl Equations {
                 let caps = prize_re.captures(line).unwrap();
                 let x: isize = caps["right"].parse().unwrap();
                 let y: isize = caps["left"].parse().unwrap();
-                equations.push(Equation {
-                    a: a.unwrap(),
-                    b: b.unwrap(),
-                    prize: (x, y),
-                });
+                equations.push(Equation { a:     a.unwrap(),
+                                          b:     b.unwrap(),
+                                          prize: (x, y), });
                 a = None;
                 b = None;
             }
@@ -162,31 +159,33 @@ impl Equations {
     pub fn calculate_price(&self) -> usize {
         let mut count = 0;
         self.equations.iter().for_each(|eq| {
-            // println!("Solving equation: {:?}", eq);
-            let solution = eq.solve_less_than_100();
-            // println!("Solution: {:?}", solution);
-            if solution.is_none() {
-                return;
-            }
-            let solution = solution.unwrap();
-            count += Equation::A_TOKENS * solution.0 + Equation::B_TOKENS * solution.1;
-            // println!("Count: {}", count);
-        });
+                                 // println!("Solving equation: {:?}", eq);
+                                 let solution = eq.solve_less_than_100();
+                                 // println!("Solution: {:?}", solution);
+                                 if solution.is_none() {
+                                     return;
+                                 }
+                                 let solution = solution.unwrap();
+                                 count += Equation::A_TOKENS * solution.0
+                                          + Equation::B_TOKENS * solution.1;
+                                 // println!("Count: {}", count);
+                             });
         count
     }
 
     pub fn calculate_price_calibration(&self) -> usize {
         let mut count = 0;
         self.equations.iter().for_each(|eq| {
-            // println!("Solving equation: {:?}", eq);
-            let solution = eq.solve_part_2();
-            //println!("Solution: {:?}", solution);
-            if solution.is_none() {
-                return;
-            }
-            let solution = solution.unwrap();
-            count += Equation::A_TOKENS * solution.0 + Equation::B_TOKENS * solution.1;
-        });
+                                 // println!("Solving equation: {:?}", eq);
+                                 let solution = eq.solve_part_2();
+                                 // println!("Solution: {:?}", solution);
+                                 if solution.is_none() {
+                                     return;
+                                 }
+                                 let solution = solution.unwrap();
+                                 count += Equation::A_TOKENS * solution.0
+                                          + Equation::B_TOKENS * solution.1;
+                             });
         count
     }
 }

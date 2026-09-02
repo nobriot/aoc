@@ -15,12 +15,12 @@ fn solve_part_1(input: &str) -> Option<usize> {
 
     for _ in 0..100 {
         tiles.increment();
-        // Okay now I realize that incrementing 100 times is just the same as a single operation
-        // adding dx*100 and dy*100
+        // Okay now I realize that incrementing 100 times is just the same as a
+        // single operation adding dx*100 and dy*100
         // Too late I don't care
     }
 
-    //println!("Tiles after increment : {:?}", tiles);
+    // println!("Tiles after increment : {:?}", tiles);
 
     Some(tiles.calculate_quadrants())
 }
@@ -28,7 +28,6 @@ fn solve_part_1(input: &str) -> Option<usize> {
 /// Okay here I guess we will just brute force, iterate and check
 /// the 2 conditions : is there just 1 robot per tile and is there symmetry
 /// in the figure.
-///
 fn solve_part_2(input: &str) -> Option<usize> {
     let mut tiles = input.parse::<Tiles>().expect("Invalid tiles format");
     let mut i = 0;
@@ -47,8 +46,8 @@ fn solve_part_2(input: &str) -> Option<usize> {
         //     return Some(i);
         // }
 
-        // // As I understand, the robot will fall back in the same position was WIDTH*HEIGHT
-        // // iterations
+        // // As I understand, the robot will fall back in the same position was
+        // WIDTH*HEIGHT // iterations
         // //
         // // Just safeguard here against an infinite loop
         // if i > Tiles::DEFAULT_WIDTH * Tiles::DEFAULT_HEIGHT {
@@ -62,21 +61,19 @@ fn solve_part_2(input: &str) -> Option<usize> {
 #[derive(Debug)]
 struct Tiles {
     /// 2-dimensional array with robots on each tile
-    width: usize,
+    width:  usize,
     height: usize,
     robots: Vec<Robot>,
 }
 
 impl Tiles {
-    const DEFAULT_WIDTH: usize = 101;
     const DEFAULT_HEIGHT: usize = 103;
+    const DEFAULT_WIDTH: usize = 101;
 
     pub fn new(width: usize, height: usize) -> Self {
-        Self {
-            width,
-            height,
-            robots: Vec::new(),
-        }
+        Self { width,
+               height,
+               robots: Vec::new() }
     }
 
     pub fn add(&mut self, robot: Robot) {
@@ -118,7 +115,7 @@ impl Tiles {
                 (Ordering::Less, Ordering::Greater) => quadrants[1] += 1,
                 (Ordering::Greater, Ordering::Less) => quadrants[2] += 1,
                 (Ordering::Greater, Ordering::Greater) => quadrants[3] += 1,
-                (_, _) => {}
+                (_, _) => {},
             }
         }
 
@@ -126,10 +123,10 @@ impl Tiles {
     }
 
     // Hmm turns out not to be needed
-    //     /// Check the leftmost robot and the rightmost robot, find the vertical symmetry
-    //     /// OR
-    //     /// Check the topmost robot and the bottommost robot, find the horizontal symmetry
-    //     pub fn has_symmetry(&self) -> bool {
+    //     /// Check the leftmost robot and the rightmost robot, find the
+    // vertical symmetry     /// OR
+    //     /// Check the topmost robot and the bottommost robot, find the
+    // horizontal symmetry     pub fn has_symmetry(&self) -> bool {
     //         // Find the bounds
     //         let mut x_min = self.width;
     //         let mut y_min = self.width;
@@ -154,7 +151,8 @@ impl Tiles {
     //             let x_offset = (robot.x as f32 - v);
     //             let y_offset = (robot.y as f32 - h);
     //
-    //             let (x, y) = ((v + x_offset) as usize, (h + y_offset) as usize);
+    //             let (x, y) = ((v + x_offset) as usize, (h + y_offset) as
+    // usize);
     //
     //             if !tiles[x][y] {
     //                 return false;
@@ -191,7 +189,6 @@ impl std::str::FromStr for Tiles {
     type Err = ();
 
     /// Each line of the input should represent a robot
-    ///
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let mut tiles = Tiles::new(Tiles::DEFAULT_WIDTH, Tiles::DEFAULT_HEIGHT);
 
@@ -209,9 +206,9 @@ impl std::str::FromStr for Tiles {
 #[derive(Debug, PartialEq, Eq)]
 struct Robot {
     /// Iniial x-coordinate
-    x: usize,
+    x:  usize,
     /// Initial y-coordinate
-    y: usize,
+    y:  usize,
     /// x-axis velocity
     dx: isize,
     /// y-axis velocity
@@ -241,20 +238,18 @@ impl std::str::FromStr for Robot {
         }
         let coordinates = coordinates.unwrap();
 
-        let coordinates = coordinates
-            .strip_prefix("p=")
-            .expect("Could not remove p=")
-            .split_once(",")
-            .expect("Missing comma between x and y");
+        let coordinates = coordinates.strip_prefix("p=")
+                                     .expect("Could not remove p=")
+                                     .split_once(",")
+                                     .expect("Missing comma between x and y");
         let x = coordinates.0.parse().expect("Invalid x-coordinate");
         let y = coordinates.1.parse().expect("Invalid x-coordinate");
 
         let velocity = parts.next().expect("No velocity found");
-        let velocity = velocity
-            .strip_prefix("v=")
-            .expect("Could not remove v=")
-            .split_once(",")
-            .expect("Missing comma between dx and dy");
+        let velocity = velocity.strip_prefix("v=")
+                               .expect("Could not remove v=")
+                               .split_once(",")
+                               .expect("Missing comma between dx and dy");
         let dx = velocity.0.parse().expect("Invalid dx-coordinate");
         let dy = velocity.1.parse().expect("Invalid dy-coordinate");
 

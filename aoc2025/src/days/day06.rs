@@ -20,11 +20,11 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
             match token.chars().next() {
                 Some(c) if c == '+' || c == '*' => {
                     operands.push(c);
-                }
+                },
                 _ => {
                     let number = token.parse::<usize>().expect("correct input");
                     numbers[col].push(number)
-                }
+                },
             }
         }
     }
@@ -85,7 +85,7 @@ fn solve_part_2(input: &str, operands: &[char]) -> Option<usize> {
                 }
                 match line[col_offset] {
                     c if c.is_ascii_digit() => vertical_number.push(char::from(c)),
-                    _ => {}
+                    _ => {},
                 }
             }
 

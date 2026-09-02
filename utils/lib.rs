@@ -10,4 +10,3 @@ pub use direction::Direction;
 pub use grid::Grid;
 pub use moves::Moves;
 pub use point::Point;
-

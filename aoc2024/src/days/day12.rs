@@ -53,11 +53,8 @@ impl Grid {
 
     fn get_regions(&self) -> Regions {
         // Keep track of the tiles we used
-        let mut used: Vec<Vec<bool>> = self
-            .data
-            .iter()
-            .map(|l| l.iter().map(|_| false).collect())
-            .collect();
+        let mut used: Vec<Vec<bool>> =
+            self.data.iter().map(|l| l.iter().map(|_| false).collect()).collect();
 
         let mut regions: Regions = Vec::new();
 
@@ -77,13 +74,11 @@ impl Grid {
         regions
     }
 
-    fn find_region(
-        &self,
-        c: char,
-        used: &mut Vec<Vec<bool>>,
-        region: &mut Vec<(usize, usize)>,
-        current: (isize, isize),
-    ) {
+    fn find_region(&self,
+                   c: char,
+                   used: &mut Vec<Vec<bool>>,
+                   region: &mut Vec<(usize, usize)>,
+                   current: (isize, isize)) {
         let (l, p) = current;
         for (ld, pd) in [(l - 1, p), (l + 1, p), (l, p - 1), (l, p + 1)] {
             let neighbor = self.at(ld, pd);
@@ -131,18 +126,19 @@ impl Grid {
     fn get_region_sides(&self, region: &[(usize, usize)]) -> usize {
         // the number of sides is the same as the number of corners
 
-        // Storing here coordinates of sides, together with a bool showing vertical/horizontal
-        // (line, position, is_horizontal, from_before)
+        // Storing here coordinates of sides, together with a bool showing
+        // vertical/horizontal (line, position, is_horizontal,
+        // from_before)
         let mut side_count: usize = 0;
         for (l, p) in region {
             // top left
             if !region.contains(&(*l, p.wrapping_sub(1)))
-                && !region.contains(&(l.wrapping_sub(1), *p))
+               && !region.contains(&(l.wrapping_sub(1), *p))
             {
                 side_count += 1;
             } else if region.contains(&(*l, p.wrapping_sub(1)))
-                && region.contains(&(l.wrapping_sub(1), *p))
-                && !region.contains(&(l.wrapping_sub(1), p.wrapping_sub(1)))
+                      && region.contains(&(l.wrapping_sub(1), *p))
+                      && !region.contains(&(l.wrapping_sub(1), p.wrapping_sub(1)))
             {
                 side_count += 1;
             }
@@ -150,8 +146,8 @@ impl Grid {
             if !region.contains(&(*l, *p + 1)) && !region.contains(&(l.wrapping_sub(1), *p)) {
                 side_count += 1;
             } else if region.contains(&(*l, *p + 1))
-                && region.contains(&(l.wrapping_sub(1), *p))
-                && !region.contains(&(l.wrapping_sub(1), *p + 1))
+                      && region.contains(&(l.wrapping_sub(1), *p))
+                      && !region.contains(&(l.wrapping_sub(1), *p + 1))
             {
                 side_count += 1;
             }
@@ -160,8 +156,8 @@ impl Grid {
             if !region.contains(&(*l, p + 1)) && !region.contains(&(*l + 1, *p)) {
                 side_count += 1;
             } else if region.contains(&(*l, p + 1))
-                && region.contains(&(*l + 1, *p))
-                && !region.contains(&(*l + 1, p + 1))
+                      && region.contains(&(*l + 1, *p))
+                      && !region.contains(&(*l + 1, p + 1))
             {
                 side_count += 1;
             }
@@ -169,8 +165,8 @@ impl Grid {
             if !region.contains(&(*l, p.wrapping_sub(1))) && !region.contains(&(*l + 1, *p)) {
                 side_count += 1;
             } else if region.contains(&(*l, p.wrapping_sub(1)))
-                && region.contains(&(*l + 1, *p))
-                && !region.contains(&(*l + 1, p.wrapping_sub(1)))
+                      && region.contains(&(*l + 1, *p))
+                      && !region.contains(&(*l + 1, p.wrapping_sub(1)))
             {
                 side_count += 1;
             }

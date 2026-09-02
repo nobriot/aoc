@@ -8,7 +8,7 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
     // println!("Part 1 Result: {part_1_total}");
 
     let part_2_total: usize = solve_part_2(input);
-    //println!("Part 2 Result: {part_2_total}");
+    // println!("Part 2 Result: {part_2_total}");
 
     (Some(part_1_total), Some(part_2_total))
 }
@@ -99,7 +99,7 @@ fn solve_part_2(input: &str) -> usize {
 
 #[derive(Debug)]
 struct Rule {
-    first: usize,
+    first:  usize,
     second: usize,
 }
 
@@ -107,10 +107,8 @@ impl Rule {
     pub fn from_str(input: &str) -> Self {
         let parts = input.split_once("|").expect("Could not split Rule input");
 
-        Rule {
-            first: parts.0.parse().expect("Not a number"),
-            second: parts.1.parse().expect("Not a number"),
-        }
+        Rule { first:  parts.0.parse().expect("Not a number"),
+               second: parts.1.parse().expect("Not a number"), }
     }
 
     pub fn contains(&self, a: usize) -> bool {
@@ -193,9 +191,7 @@ impl Update {
     }
 }
 
-impl<I> Index<I> for Update
-where
-    I: std::slice::SliceIndex<[usize]>,
+impl<I> Index<I> for Update where I: std::slice::SliceIndex<[usize]>
 {
     type Output = I::Output;
 

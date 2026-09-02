@@ -1,7 +1,6 @@
-use std::str::FromStr;
-
 use crate::input;
 use aoc_utils::Grid;
+use std::str::FromStr;
 
 pub fn solve() -> (Option<usize>, Option<usize>) {
     let input = input::DAY_4_INPUT;

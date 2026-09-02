@@ -3,10 +3,10 @@ use crate::input;
 pub fn solve() -> (Option<usize>, Option<usize>) {
     let input = input::DAY_7_INPUT;
     let part_1_total = solve_part_1(input);
-    //println!("Part 1 Result: {part_1_total}");
+    // println!("Part 1 Result: {part_1_total}");
 
     let part_2_total: usize = solve_part_2(input);
-    //println!("Part 2 Result: {part_2_total}");
+    // println!("Part 2 Result: {part_2_total}");
 
     (Some(part_1_total), Some(part_2_total))
 }
@@ -72,12 +72,10 @@ impl Operator {
         results
     }
 
-    fn iterate(
-        results: &mut Vec<Vec<Operator>>,
-        current: &mut Vec<Operator>,
-        remaining: usize,
-        variants: &'static [Self],
-    ) {
+    fn iterate(results: &mut Vec<Vec<Operator>>,
+               current: &mut Vec<Operator>,
+               remaining: usize,
+               variants: &'static [Self]) {
         if remaining == 0 {
             results.push(current.clone());
             return;
@@ -93,7 +91,7 @@ impl Operator {
 
 #[derive(Debug)]
 struct Equation {
-    result: usize,
+    result:   usize,
     operands: Vec<usize>,
 }
 
@@ -102,10 +100,9 @@ impl Equation {
     pub fn is_possible(&self) -> bool {
         // println!("Length : {}", self.operands.len() - 1);
 
-        for permutation in Operator::generate_combinations(
-            self.operands.len() - 1,
-            Operator::plus_multiply_variants(),
-        ) {
+        for permutation in Operator::generate_combinations(self.operands.len() - 1,
+                                                           Operator::plus_multiply_variants())
+        {
             if self.calculate_if_equal(&permutation) {
                 return true;
             }
@@ -124,6 +121,7 @@ impl Equation {
         }
         false
     }
+
     /// Calculate the if the results matches given a slice of operators
     /// early abort if the current calculation is too large.
     fn calculate_if_equal(&self, operators: &[Operator]) -> bool {
@@ -137,7 +135,7 @@ impl Equation {
                 Operator::Concatenate => {
                     total =
                         total * 10_usize.pow(digits(self.operands[i + 1])) + self.operands[i + 1]
-                }
+                },
             }
 
             if total > self.result {
@@ -146,10 +144,10 @@ impl Equation {
         }
 
         if total == self.result {
-            /*println!(
-                "Matching: {:?} = {:?} with {:?}",
-                self.result, self.operands, operators
-            ); */
+            // println!(
+            // "Matching: {:?} = {:?} with {:?}",
+            // self.result, self.operands, operators
+            // );
             return true;
         }
         false

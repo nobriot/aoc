@@ -1,9 +1,5 @@
 use super::direction::Direction;
-
-use std::ops::Add;
-use std::ops::AddAssign;
-use std::ops::Sub;
-use std::ops::SubAssign;
+use std::ops::{Add, AddAssign, Sub, SubAssign};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Point {
@@ -29,12 +25,8 @@ impl Point {
 
     /// Returns what would the point become if it was to
     /// step
-    ///
     pub fn peek(&self, direction: Direction) -> Self {
-        let mut new_point = Self {
-            x: self.x,
-            y: self.y,
-        };
+        let mut new_point = Self { x: self.x, y: self.y };
 
         match direction {
             Direction::Up => new_point.y -= 1,
@@ -48,12 +40,8 @@ impl Point {
 
     /// Returns what would the point become if it was to
     /// step multiple times
-    ///
     pub fn peek_multiple(&self, direction: Direction, steps: i32) -> Self {
-        let mut new_point = Self {
-            x: self.x,
-            y: self.y,
-        };
+        let mut new_point = Self { x: self.x, y: self.y };
 
         match direction {
             Direction::Up => new_point.y -= steps,
@@ -80,38 +68,32 @@ impl Point {
 
 impl Add for Point {
     type Output = Point;
+
     fn add(self, other: Self) -> Self {
-        Self {
-            x: self.x + other.x,
-            y: self.y + other.y,
-        }
+        Self { x: self.x + other.x,
+               y: self.y + other.y, }
     }
 }
 
 impl AddAssign for Point {
     fn add_assign(&mut self, other: Self) {
-        *self = Self {
-            x: self.x + other.x,
-            y: self.y + other.y,
-        };
+        *self = Self { x: self.x + other.x,
+                       y: self.y + other.y, };
     }
 }
 
 impl Sub for Point {
     type Output = Point;
+
     fn sub(self, other: Self) -> Self {
-        Self {
-            x: self.x - other.x,
-            y: self.y - other.y,
-        }
+        Self { x: self.x - other.x,
+               y: self.y - other.y, }
     }
 }
 
 impl SubAssign for Point {
     fn sub_assign(&mut self, other: Self) {
-        *self = Self {
-            x: self.x - other.x,
-            y: self.y - other.y,
-        };
+        *self = Self { x: self.x - other.x,
+                       y: self.y - other.y, };
     }
 }

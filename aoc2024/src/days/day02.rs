@@ -86,23 +86,23 @@ fn line_is_safe(numbers: &Split<'_, &str>, pop_index: Option<usize>) -> bool {
                             } else {
                                 increasing = Some(true);
                             }
-                        }
+                        },
                         Some(true) => {
                             if difference < 0 {
                                 // println!("line: {line} is unsafe");
                                 return false;
                             }
-                        }
+                        },
                         Some(false) => {
                             if difference > 0 {
                                 // println!("line: {line} is unsafe");
                                 return false;
                             }
-                        }
+                        },
                     }
                     previous_number = Some(next);
                 }
-            }
+            },
         }
     }
     // println!("line: {line} is safe");

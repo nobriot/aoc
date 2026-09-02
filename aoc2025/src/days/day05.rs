@@ -33,7 +33,8 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
     let mut current = fresh_ingredients[0];
     for &(start, stop) in &fresh_ingredients[1..] {
         if start <= current.1 + 1 {
-            // The start of the next block is before, or one step after the end of the previous
+            // The start of the next block is before, or one step after the end
+            // of the previous
             current = (start.min(current.0), stop.max(current.1));
         } else {
             optimized.push(current);

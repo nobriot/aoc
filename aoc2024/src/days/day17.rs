@@ -1,6 +1,5 @@
-use itertools::Itertools;
-
 use crate::input;
+use itertools::Itertools;
 
 pub fn solve() -> (Option<String>, Option<usize>) {
     let input = input::DAY_17_INPUT;
@@ -24,8 +23,8 @@ fn solve_part_2(input: &str) -> Option<usize> {
     let computer = Computer::from_str(input);
     computer.print_program();
 
-    //let a = computer.correct_register_a();
-    //Some(a)
+    // let a = computer.correct_register_a();
+    // Some(a)
     None
 }
 
@@ -75,7 +74,7 @@ struct Computer {
     register_a: usize,
     register_b: usize,
     register_c: usize,
-    program: Vec<(OpCodes, usize)>,
+    program:    Vec<(OpCodes, usize)>,
 }
 
 impl Computer {
@@ -114,12 +113,10 @@ impl Computer {
             }
         }
 
-        Self {
-            register_a,
-            register_b,
-            register_c,
-            program,
-        }
+        Self { register_a,
+               register_b,
+               register_c,
+               program }
     }
 
     /// Helping for part 2 with printing what the program does.
@@ -133,7 +130,6 @@ impl Computer {
     /// 5: Print B % 8;
     /// 6: A = A >> 3;
     /// 7: If A != 0 {JMP 0};
-    ///
     fn print_program(self) {
         println!("Program: ");
         for (opcode, operand) in self.program.iter() {
@@ -160,7 +156,6 @@ impl Computer {
     }
 
     /// Runs the program and returns its output
-    ///
     fn run(&mut self) -> Vec<usize> {
         let mut output = Vec::new();
 
@@ -170,7 +165,8 @@ impl Computer {
         loop {
             // Load up the current instruction
             let instruction = self.program[i];
-            // Determine combo operand (even though it could be literal for the opcode)
+            // Determine combo operand (even though it could be literal for the
+            // opcode)
             let combo: usize = match instruction.1 {
                 c if (0..=3).contains(&c) => c,
                 4 => self.register_a,
@@ -183,34 +179,34 @@ impl Computer {
             match instruction.0 {
                 OpCodes::Adv => {
                     self.register_a = self.register_a / 2usize.pow(combo as u32);
-                }
+                },
                 OpCodes::Bxl => {
                     self.register_b = self.register_b ^ instruction.1;
-                }
+                },
                 OpCodes::Bst => {
                     self.register_b = combo % 8;
-                }
+                },
                 OpCodes::Jnz => {
                     if self.register_a != 0 {
                         i = instruction.1 / 2;
                         continue;
                     }
-                }
+                },
                 OpCodes::Bxc => {
                     self.register_b = self.register_b ^ self.register_c;
-                }
+                },
                 OpCodes::Out => {
                     output.push(combo % 8);
-                }
+                },
                 OpCodes::Bdv => {
                     self.register_b = self.register_a / 2usize.pow(combo as u32);
-                }
+                },
                 OpCodes::Cdv => {
                     self.register_c = self.register_a / 2usize.pow(combo as u32);
-                }
+                },
             }
 
-            //Adjust the instruction pointer
+            // Adjust the instruction pointer
             i += 1;
             if i >= self.program.len() {
                 break;
@@ -224,31 +220,29 @@ impl Computer {
     /// trace back the values of the registeress based on the output.
     pub fn correct_register_a(&self) -> usize {
         // This is the wished output
-        let target: Vec<usize> = self
-            .program
-            .iter()
-            .flat_map(|(opcode, operand)| [opcode.to_digit(), *operand])
-            .collect();
+        let target: Vec<usize> = self.program
+                                     .iter()
+                                     .flat_map(|(opcode, operand)| [opcode.to_digit(), *operand])
+                                     .collect();
 
-        // Final value of a is 0, because else we jump back to instruction 1 (at least in our
-        // program)
+        // Final value of a is 0, because else we jump back to instruction 1 (at
+        // least in our program)
         let mut a = 0;
         let mut b = 0;
         let mut c = 0;
 
-        // the target size tells us how many iterations as there is only 1 print statement
-        // in our program (at least for my input)
+        // the target size tells us how many iterations as there is only 1 print
+        // statement in our program (at least for my input)
 
         todo!("");
     }
 
-    pub fn correct_program_from(
-        program: &[usize],
-        iteration: usize,
-        a: usize,
-        b: usize,
-        c: usize,
-    ) -> (usize, usize, usize) {
+    pub fn correct_program_from(program: &[usize],
+                                iteration: usize,
+                                a: usize,
+                                b: usize,
+                                c: usize)
+                                -> (usize, usize, usize) {
         todo!();
     }
 }

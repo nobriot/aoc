@@ -24,7 +24,7 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
                 '9' => bank.push(9),
                 _ => {
                     unreachable!("Bad input data")
-                }
+                },
             }
         }
         batteries.push(bank)

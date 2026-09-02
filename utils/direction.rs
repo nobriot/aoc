@@ -3,7 +3,6 @@
 /// Each direction is represented with <, >, ^, v
 /// This is used to move around the grid, or e.g.
 /// describe movement in a game.
-///
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Hash)]
 pub enum Direction {
     Up,
@@ -71,12 +70,7 @@ impl Direction {
     /// Returns a slice of all posible directions, no diagonals
     #[inline]
     pub fn all() -> [Self; 4] {
-        [
-            Direction::Up,
-            Direction::Right,
-            Direction::Down,
-            Direction::Left,
-        ]
+        [Direction::Up, Direction::Right, Direction::Down, Direction::Left]
     }
 
     /// Returns all other directions, other than the current one
@@ -90,8 +84,8 @@ impl Direction {
         }
     }
 
-    /// Returns perpentical directions, showing possible 90 degree turns from the
-    /// current direction
+    /// Returns perpentical directions, showing possible 90 degree turns from
+    /// the current direction
     #[inline]
     pub fn perpendiculars(&self) -> [Self; 2] {
         match self {
@@ -101,9 +95,7 @@ impl Direction {
     }
 }
 
-///
 /// Printing direction with arrows
-///
 impl std::fmt::Display for Direction {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let c = match self {

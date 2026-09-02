@@ -52,16 +52,14 @@ impl Grid {
         let mut count: usize = 0;
 
         // Could probably be better ...
-        let directions = [
-            (0, 1),   // Right
-            (1, 1),   // Down-right
-            (1, 0),   // Down
-            (1, -1),  // Down-left
-            (0, -1),  // Left
-            (-1, -1), // Up-left
-            (-1, 0),  // Up
-            (-1, 1),  // Up-right
-        ];
+        let directions = [(0, 1),   // Right
+                          (1, 1),   // Down-right
+                          (1, 0),   // Down
+                          (1, -1),  // Down-left
+                          (0, -1),  // Left
+                          (-1, -1), // Up-left
+                          (-1, 0),  // Up
+                          (-1, 1)   /* Up-right */];
         for &(line_delta, pos_delta) in &directions {
             if self.check_word_direction(line, line_delta, pos, pos_delta, word) {
                 count += 1;
@@ -71,14 +69,13 @@ impl Grid {
         count
     }
 
-    fn check_word_direction(
-        &self,
-        line: usize,
-        line_delta: isize,
-        pos: usize,
-        pos_delta: isize,
-        word: &[char],
-    ) -> bool {
+    fn check_word_direction(&self,
+                            line: usize,
+                            line_delta: isize,
+                            pos: usize,
+                            pos_delta: isize,
+                            word: &[char])
+                            -> bool {
         for (i, expected_char) in word.iter().enumerate() {
             let l: isize = line as isize + line_delta * i as isize;
             let p: isize = pos as isize + pos_delta * i as isize;
@@ -133,14 +130,15 @@ impl Grid {
             return false;
         }
 
-        // I will have no idea what is going on if I look at this in 6 month from now :grin:
+        // I will have no idea what is going on if I look at this in 6 month
+        // from now :grin:
         if !self.check_word_direction(l1 as usize, 1, p1 as usize, 1, word)
-            && !self.check_word_direction(l1 as usize, 1, p1 as usize, 1, &word_reverse)
+           && !self.check_word_direction(l1 as usize, 1, p1 as usize, 1, &word_reverse)
         {
             return false;
         }
         if !self.check_word_direction(l2 as usize, -1, p2 as usize, 1, word)
-            && !self.check_word_direction(l2 as usize, -1, p2 as usize, 1, &word_reverse)
+           && !self.check_word_direction(l2 as usize, -1, p2 as usize, 1, &word_reverse)
         {
             return false;
         }

@@ -16,21 +16,9 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
         }
 
         let mut split = line.split(',');
-        let x = split
-            .next()
-            .expect("Valid x coordinate")
-            .parse::<usize>()
-            .expect("Valid digit");
-        let y = split
-            .next()
-            .expect("Valid y coordinate")
-            .parse::<usize>()
-            .expect("Valid digit");
-        let z = split
-            .next()
-            .expect("Valid z coordinate")
-            .parse::<usize>()
-            .expect("Valid digit");
+        let x = split.next().expect("Valid x coordinate").parse::<usize>().expect("Valid digit");
+        let y = split.next().expect("Valid y coordinate").parse::<usize>().expect("Valid digit");
+        let z = split.next().expect("Valid z coordinate").parse::<usize>().expect("Valid digit");
 
         boxes.push((x, y, z));
     }
@@ -49,9 +37,11 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
     // Sort by smallest distance
     distances.sort_unstable_by_key(|(_, _, d)| *d);
 
-    // eprintln!( "Distance 1 : {:?} -> {:?} = {:?}", boxes[distances[0].0], boxes[distances[0].1], distances[0].2 );
-    // eprintln!( "Distance 2 : {:?} -> {:?} = {:?}", boxes[distances[1].0], boxes[distances[1].1], distances[1].2 );
-    // eprintln!( "Distance 3 : {:?} -> {:?} = {:?}", boxes[distances[2].0], boxes[distances[2].1], distances[2].2 );
+    // eprintln!( "Distance 1 : {:?} -> {:?} = {:?}", boxes[distances[0].0],
+    // boxes[distances[0].1], distances[0].2 ); eprintln!( "Distance 2 :
+    // {:?} -> {:?} = {:?}", boxes[distances[1].0], boxes[distances[1].1],
+    // distances[1].2 ); eprintln!( "Distance 3 : {:?} -> {:?} = {:?}",
+    // boxes[distances[2].0], boxes[distances[2].1], distances[2].2 );
 
     // Create a vec containing all the circuits
     let mut circuits: Vec<Vec<usize>> = Vec::with_capacity(boxes.len());
@@ -83,13 +73,13 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
             (None, None) => {
                 let new_circuit = vec![i, j];
                 circuits.push(new_circuit);
-            }
+            },
             (None, Some(x)) => {
                 circuits[x].push(i);
-            }
+            },
             (Some(x), None) => {
                 circuits[x].push(j);
-            }
+            },
             (Some(x), Some(y)) => {
                 if x == y {
                     // Already in the same circuit, nothing to do
@@ -103,7 +93,7 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
 
                 ci.extend(cj);
                 circuits.push(ci);
-            }
+            },
         }
     }
 
@@ -136,13 +126,13 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
             (None, None) => {
                 let new_circuit = vec![i, j];
                 circuits.push(new_circuit);
-            }
+            },
             (None, Some(x)) => {
                 circuits[x].push(i);
-            }
+            },
             (Some(x), None) => {
                 circuits[x].push(j);
-            }
+            },
             (Some(x), Some(y)) => {
                 if x == y {
                     // Already in the same circuit, nothing to do
@@ -156,7 +146,7 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
 
                 ci.extend(cj);
                 circuits.push(ci);
-            }
+            },
         }
         if circuits.len() == 1 {
             // We're done. Compute the value and break

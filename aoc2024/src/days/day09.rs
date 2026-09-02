@@ -13,23 +13,23 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
 //
 fn solve_part_1(input: &str) -> Option<usize> {
     let mut disk = Disk::from_str(input);
-    //println!("Disk created : {:?}", disk.blocks);
+    // println!("Disk created : {:?}", disk.blocks);
     disk.reorganize_blocks();
-    //println!("Updated disk: {:?}", disk.blocks);
+    // println!("Updated disk: {:?}", disk.blocks);
     Some(disk.calculate_block_checksum())
 }
 
 fn solve_part_2(input: &str) -> Option<usize> {
     let mut disk = Disk::from_str(input);
-    //println!("Disk created : {:?}", disk.blocks);
+    // println!("Disk created : {:?}", disk.blocks);
     disk.reorganize_blocks_filewise();
-    //println!("Updated disk: {:?}", disk.blocks);
+    // println!("Updated disk: {:?}", disk.blocks);
     Some(disk.calculate_block_checksum())
 }
 
 #[derive(Debug, Clone)]
 struct Disk {
-    map: Vec<u32>,
+    map:    Vec<u32>,
     blocks: Blocks,
 }
 
@@ -40,13 +40,16 @@ impl Disk {
 
         Disk { map, blocks }
     }
+
     pub fn reorganize_blocks(&mut self) {
         self.blocks.reorganize();
         assert!(!self.blocks.blocks.contains(&None));
     }
+
     pub fn reorganize_blocks_filewise(&mut self) {
         self.blocks.reorganize_filewise();
     }
+
     pub fn calculate_block_checksum(&self) -> usize {
         self.blocks.calculate_checksum()
     }
@@ -75,6 +78,7 @@ impl Blocks {
 
         Self { blocks }
     }
+
     pub fn reorganize(&mut self) {
         while self.blocks.contains(&None) {
             let index = self.blocks.iter().position(|e| e.is_none()).unwrap();
@@ -89,10 +93,8 @@ impl Blocks {
         let mut current_file_id = current_file_id.unwrap().unwrap();
 
         while current_file_id > 0 {
-            let index = self
-                .blocks
-                .iter()
-                .position(|&f| f.is_some() && f.unwrap() == current_file_id);
+            let index =
+                self.blocks.iter().position(|&f| f.is_some() && f.unwrap() == current_file_id);
             assert!(index.is_some());
             let index = index.unwrap();
             let size = self.get_object_size(index);
@@ -100,7 +102,8 @@ impl Blocks {
             let destination = self.find_empty_spot_of_size(size, index);
 
             if destination.is_some() {
-                // println!( "Moving {} of size {} to index {} ", index, size, destination.unwrap());
+                // println!( "Moving {} of size {} to index {} ", index, size,
+                // destination.unwrap());
                 self.move_file_to_destination(index, size, destination.unwrap());
             }
 
@@ -124,10 +127,11 @@ impl Blocks {
     }
 
     pub fn find_empty_spot_of_size(&self, size: usize, max_index: usize) -> Option<usize> {
-        self.blocks
-            .iter()
-            .enumerate()
-            .position(|(i, v)| i < max_index && v.is_none() && self.get_object_size(i) >= size)
+        self.blocks.iter().enumerate().position(|(i, v)| {
+                                          i < max_index
+                                          && v.is_none()
+                                          && self.get_object_size(i) >= size
+                                      })
     }
 
     pub fn move_file_to_destination(&mut self, index: usize, size: usize, destination: usize) {
@@ -140,10 +144,10 @@ impl Blocks {
     pub fn calculate_checksum(&self) -> usize {
         let mut checksum = 0;
         self.blocks.iter().enumerate().for_each(|(i, v)| {
-            if v.is_some() {
-                checksum += i * v.unwrap() as usize;
-            }
-        });
+                                          if v.is_some() {
+                                              checksum += i * v.unwrap() as usize;
+                                          }
+                                      });
         checksum
     }
 }

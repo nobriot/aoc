@@ -1,12 +1,12 @@
 extern crate proc_macro;
 use proc_macro::TokenStream;
 use proc_macro2::TokenStream as TokenStream2;
+use quote::{ToTokens, format_ident, quote};
+use syn::parse::{Parse, ParseStream};
+use syn::{Token, parse_macro_input};
 
-use quote::{format_ident, quote, ToTokens};
-use syn::{parse::Parse, parse::ParseStream, parse_macro_input, Token};
-
-/// Macro that transforms a range of numbers into importing a day module and running it
-/// to solve the problem
+/// Macro that transforms a range of numbers into importing a day module and
+/// running it to solve the problem
 ///
 /// For example:
 ///
@@ -22,27 +22,35 @@ use syn::{parse::Parse, parse::ParseStream, parse_macro_input, Token};
 /// if args.all || args.days.contains(&1) {
 ///     println!("Solving Day {}.", 1);
 ///     let results = days::day01::solve();
-///     if let Some(r) = results.0 { println!("Part 1 result: {:?}", r) };
-///     if let Some(r) = results.1 { println!("Part 2 result: {:?}", r) };
+///     if let Some(r) = results.0 {
+///         println!("Part 1 result: {:?}", r)
+///     };
+///     if let Some(r) = results.1 {
+///         println!("Part 2 result: {:?}", r)
+///     };
 /// }
 /// // Day 2
 /// if args.all || args.days.contains(&2) {
 ///     println!("Solving Day {}.", 2);
 ///     let results = days::day02::solve();
-///     if let Some(r) = results.0 { println!("Part 1 result: {:?}", r) };
-///     if let Some(r) = results.1 { println!("Part 2 result: {:?}", r) };
+///     if let Some(r) = results.0 {
+///         println!("Part 1 result: {:?}", r)
+///     };
+///     if let Some(r) = results.1 {
+///         println!("Part 2 result: {:?}", r)
+///     };
 /// }
 /// ```
 #[proc_macro]
 pub fn solve_days(attr: TokenStream) -> TokenStream {
-    //println!("attr: {:?}", attr);
+    // println!("attr: {:?}", attr);
     let a: DaysRangeAndArgs = parse_macro_input!(attr as DaysRangeAndArgs);
     quote!(#a).into()
 
     // let start: usize = 1;
     // let stop = 2;
     // let args = format_ident!("{}", "args");
-    //println!("item: {:?}", item);
+    // println!("item: {:?}", item);
     //     let mut expanded = quote! {};
     //
     //     // Now just loop from day start to stop
@@ -72,11 +80,10 @@ pub fn solve_days(attr: TokenStream) -> TokenStream {
 /// Start in an integer, in the range 1..=25
 /// Stop in an integer, in the range 2..=25, larger or equal to start
 /// args is an identifier, representing the arguments to the program
-///
 struct DaysRangeAndArgs {
     start: usize,
-    stop: usize,
-    args: syn::Ident,
+    stop:  usize,
+    args:  syn::Ident,
 }
 
 impl Parse for DaysRangeAndArgs {
@@ -101,21 +108,18 @@ impl ToTokens for DaysRangeAndArgs {
 
         // Now just loop from day start to stop
         for i in start..=stop {
-            let module_name = if i < 10 {
-                format_ident!("day0{}", i)
-            } else {
-                format_ident!("day{}", i)
-            };
+            let module_name =
+                if i < 10 { format_ident!("day0{}", i) } else { format_ident!("day{}", i) };
             tokens.extend(quote! {
-                // Day #i
-                if #args.all || #args.days.contains(&#i) {
-                println!("Solving Day {}.", #i);
-                let results = days::#module_name::solve();
-                if let Some(r) = results.0 { println!("Part 1 result: {:?}", r) };
-                if let Some(r) = results.1 { println!("Part 2 result: {:?}", r) };
-                }
+                      // Day #i
+                      if #args.all || #args.days.contains(&#i) {
+                      println!("Solving Day {}.", #i);
+                      let results = days::#module_name::solve();
+                      if let Some(r) = results.0 { println!("Part 1 result: {:?}", r) };
+                      if let Some(r) = results.1 { println!("Part 2 result: {:?}", r) };
+                      }
 
-            });
+                  });
         }
     }
 }

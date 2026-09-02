@@ -1,5 +1,5 @@
-use aoc2024::days;
 use aoc_macros::solve_days;
+use aoc2024::days;
 use clap::Parser;
 
 #[derive(Parser, Debug)]

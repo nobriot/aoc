@@ -19,11 +19,7 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
         }
 
         let mut parts = line.split(",");
-        let x: usize = parts
-            .next()
-            .expect("split will give at least one result")
-            .parse()
-            .unwrap();
+        let x: usize = parts.next().expect("split will give at least one result").parse().unwrap();
         let y: usize = parts.next().expect("at least 1 comma").parse().unwrap();
 
         if x > x_max {
@@ -43,7 +39,8 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
     // eprintln!("Tiles: {:?} / {:?} / {:?}", tiles[0], tiles[1], tiles[2]);
     // eprintln!("bounds : x in [{x_min}..{x_max}] -  y in [{y_min}..{y_max}]");
 
-    // We would like tiles to start with an horizontal edge, regardless of the input
+    // We would like tiles to start with an horizontal edge, regardless of the
+    // input
     while tiles[0].1 != tiles[1].1 {
         // This is quite inefficient, but just an optional one-off.
         let tile_0 = tiles.remove(0);
@@ -79,10 +76,7 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
     let _ = it.next();
 
     while let (Some(from), Some(to)) = (it.next(), it.next()) {
-        debug_assert!(
-            from.0 == to.0,
-            "expected tiles to be the same x, with a 1 offset"
-        );
+        debug_assert!(from.0 == to.0, "expected tiles to be the same x, with a 1 offset");
 
         let start = from.1.min(to.1);
         let end = from.1.max(to.1);
@@ -97,9 +91,10 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
     // Format: (x, (y_from, y_to))
     let mut outside_regions: HashMap<usize, Vec<(usize, usize)>> = HashMap::new();
 
-    // No need to compute outside of the range of the figure, we'll never get rectangles with
-    // coordinates outside of the shape, so we won't have to check if it is outside.
-    // the . will be marked as outside in our HashMap
+    // No need to compute outside of the range of the figure, we'll never get
+    // rectangles with coordinates outside of the shape, so we won't have to
+    // check if it is outside. the . will be marked as outside in our
+    // HashMap
     //
     //   .....#XXX#
     //   .....X   X
@@ -118,7 +113,7 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
     // 8: [(6, 7)],
     //
 
-    // This takes lots of time, not sure how long.
+    // This takes lots of time, not sure how long. >2hours.
     for x in x_min..=x_max {
         let mut currently_outside = false;
         let mut ranges: Vec<(usize, usize)> = Vec::new();
@@ -140,15 +135,15 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
                     break;
                 }
 
-                if edge.1 .0 <= x && edge.1 .1 >= x {
+                if edge.1.0 <= x && edge.1.1 >= x {
                     match previous_edge {
-                        Some(p) if p.0 == edge.1 .1 || p.1 == edge.1 .0 => {
+                        Some(p) if p.0 == edge.1.1 || p.1 == edge.1.0 => {
                             previous_edge = Some(edge.1)
-                        }
+                        },
                         _ => {
                             edges += 1;
                             previous_edge = Some(edge.1);
-                        }
+                        },
                     }
                     if edge.0 == y {
                         on_edge = true;
@@ -176,7 +171,8 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
 
     // Now go through the areas, find the first one that is "inside"
     // to find inside, we convert the tiles into vertical intervals
-    // that we then check if we have an odd number since the start of the "grid" at x = 0
+    // that we then check if we have an odd number since the start of the "grid"
+    // at x = 0
     //
     let mut part_2_total: Option<usize> = None;
     for area in &areas {
@@ -198,11 +194,10 @@ fn area(lhs: &(usize, usize), rhs: &(usize, usize)) -> usize {
     (x_offset * y_offset).try_into().unwrap()
 }
 
-fn is_inside(
-    lhs: &(usize, usize),
-    rhs: &(usize, usize),
-    outside_regions: &HashMap<usize, Vec<(usize, usize)>>,
-) -> bool {
+fn is_inside(lhs: &(usize, usize),
+             rhs: &(usize, usize),
+             outside_regions: &HashMap<usize, Vec<(usize, usize)>>)
+             -> bool {
     let x_lower_bound = lhs.0.min(rhs.0);
     let x_upper_bound = lhs.0.max(rhs.0);
     let y_lower_bound = lhs.1.min(rhs.1);
@@ -211,7 +206,8 @@ fn is_inside(
     for x in x_lower_bound..=x_upper_bound {
         if let Some(ranges) = outside_regions.get(&x) {
             for range in ranges {
-                // Check if the outside range intersects with the rectangle range
+                // Check if the outside range intersects with the rectangle
+                // range
                 if !(y_upper_bound < range.0 || y_lower_bound > range.1) {
                     return false;
                 }

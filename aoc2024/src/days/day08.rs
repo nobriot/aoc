@@ -56,7 +56,8 @@ impl Grid {
                 if *ch == '.' {
                     continue;
                 }
-                // println!("l: {}, p : {}, current: {:?} - char {}", l, p, current, *ch);
+                // println!("l: {}, p : {}, current: {:?} - char {}", l, p,
+                // current, *ch);
 
                 // Find all identical nodes
                 let others = self.get_char_positions(*ch, l, p + 1);
@@ -64,7 +65,8 @@ impl Grid {
                 // println!("counterparts: {}", others.len());
                 for other in others {
                     let positions = self.get_antinode_positions((l, p), other);
-                    // println!("{}, Antinode positions: {:?}", antinodes.len(), positions);
+                    // println!("{}, Antinode positions: {:?}", antinodes.len(),
+                    // positions);
                     for position in positions {
                         antinodes.insert((position.0, position.1));
                     }
@@ -93,7 +95,8 @@ impl Grid {
                 if *ch == '.' {
                     continue;
                 }
-                // println!("l: {}, p : {}, current: {:?} - char {}", l, p, current, *ch);
+                // println!("l: {}, p : {}, current: {:?} - char {}", l, p,
+                // current, *ch);
 
                 // Find all identical nodes
                 let others = self.get_char_positions(*ch, l, p + 1);
@@ -101,7 +104,8 @@ impl Grid {
                 // println!("counterparts: {}", others.len());
                 for other in others {
                     let positions = self.get_extended_antinode_positions((l, p), other);
-                    // println!("{}, Antinode positions: {:?}", antinodes.len(), positions);
+                    // println!("{}, Antinode positions: {:?}", antinodes.len(),
+                    // positions);
                     for position in positions {
                         antinodes.insert((position.0, position.1));
                     }
@@ -114,6 +118,7 @@ impl Grid {
         }
         antinodes.len()
     }
+
     fn get_antinode_positions(&self, a: (usize, usize), b: (usize, usize)) -> Vec<(isize, isize)> {
         let mut positions = Vec::new();
 
@@ -134,11 +139,10 @@ impl Grid {
         positions
     }
 
-    fn get_extended_antinode_positions(
-        &self,
-        a: (usize, usize),
-        b: (usize, usize),
-    ) -> Vec<(isize, isize)> {
+    fn get_extended_antinode_positions(&self,
+                                       a: (usize, usize),
+                                       b: (usize, usize))
+                                       -> Vec<(isize, isize)> {
         let mut positions = Vec::new();
 
         let a_i = (a.0 as isize, a.1 as isize);
@@ -169,6 +173,7 @@ impl Grid {
         }
         positions
     }
+
     fn get_char_positions(&self, c: char, l_min: usize, p_min: usize) -> Vec<(usize, usize)> {
         let mut positions = Vec::new();
         for (l, line) in self.data.iter().by_ref().enumerate() {

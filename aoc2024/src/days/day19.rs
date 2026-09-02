@@ -1,16 +1,11 @@
 use crate::input;
-use std::collections::HashMap;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 pub fn solve() -> (Option<usize>, Option<usize>) {
     let input = input::DAY_19_INPUT;
     let patterns = Patterns::from_str(input.lines().next().expect("File is not empty"));
     let designs = Designs::from_str(input);
-    println!(
-        "Patterns: {:?}, Designs: {:?}",
-        patterns.patterns.len(),
-        designs.designs.len()
-    );
+    println!("Patterns: {:?}, Designs: {:?}", patterns.patterns.len(), designs.designs.len());
 
     let part_1_total = solve_part_1(&patterns, &designs);
 
@@ -30,15 +25,13 @@ fn solve_part_2(patterns: &Patterns, designs: &Designs) -> Option<usize> {
 #[derive(Debug)]
 struct TrieNode {
     children: HashMap<char, TrieNode>,
-    is_end: bool,
+    is_end:   bool,
 }
 
 impl TrieNode {
     pub fn new() -> Self {
-        Self {
-            children: HashMap::new(),
-            is_end: false,
-        }
+        Self { children: HashMap::new(),
+               is_end:   false, }
     }
 
     pub fn insert(&mut self, word: &str) {
@@ -53,7 +46,7 @@ impl TrieNode {
 #[derive(Debug)]
 struct Patterns {
     patterns: Vec<String>,
-    trie: TrieNode,
+    trie:     TrieNode,
 }
 
 impl Patterns {
@@ -78,11 +71,10 @@ struct Designs {
 
 impl Designs {
     pub fn from_str(input: &str) -> Self {
-        let designs = input
-            .lines()
-            .filter(|l| !l.is_empty() && !l.contains(","))
-            .map(|s| s.trim().to_string())
-            .collect();
+        let designs = input.lines()
+                           .filter(|l| !l.is_empty() && !l.contains(","))
+                           .map(|s| s.trim().to_string())
+                           .collect();
         Self { designs }
     }
 
@@ -90,15 +82,15 @@ impl Designs {
         let mut count = 0;
 
         self.designs.iter().for_each(|design| {
-            //print!("Design: {:?} - ", design);
-            let mut visited: HashSet<String> = HashSet::new();
-            if Self::is_design_possible(design, None, &mut visited, patterns) {
-                //println!("possible");
-                count += 1
-            } else {
-                //println!("not possible");
-            }
-        });
+                               // print!("Design: {:?} - ", design);
+                               let mut visited: HashSet<String> = HashSet::new();
+                               if Self::is_design_possible(design, None, &mut visited, patterns) {
+                                   // println!("possible");
+                                   count += 1
+                               } else {
+                                   // println!("not possible");
+                               }
+                           });
 
         count
     }
@@ -107,22 +99,25 @@ impl Designs {
         let mut count = 0;
 
         self.designs.iter().for_each(|design| {
-            // print!("Design: {:?} - ", design);
-            let mut visited: HashMap<String, usize> = HashMap::new();
-            count += Self::count_design_combinations(design, design, &mut visited, patterns);
-            // println!("Design: {:?} - Count: {:?}", design, count);
-            // println!("Visited: {:?} ", visited);
-        });
+                               // print!("Design: {:?} - ", design);
+                               let mut visited: HashMap<String, usize> = HashMap::new();
+                               count += Self::count_design_combinations(design,
+                                                                        design,
+                                                                        &mut visited,
+                                                                        patterns);
+                               // println!("Design: {:?} - Count: {:?}", design,
+                               // count);
+                               // println!("Visited: {:?} ", visited);
+                           });
 
         count
     }
 
-    fn count_design_combinations(
-        design: &str,
-        remaining: &str,
-        visited: &mut HashMap<String, usize>,
-        patterns: &Patterns,
-    ) -> usize {
+    fn count_design_combinations(design: &str,
+                                 remaining: &str,
+                                 visited: &mut HashMap<String, usize>,
+                                 patterns: &Patterns)
+                                 -> usize {
         // Current is the start of design minus remaining
         let current = String::from(&design[..design.len() - remaining.len()]);
         // println!("Current: {:?} - Remaining: {:?}", current, remaining);
@@ -144,18 +139,16 @@ impl Designs {
                         if new_remaining.is_empty() {
                             count += 1;
                         } else {
-                            count += Self::count_design_combinations(
-                                design,
-                                new_remaining,
-                                visited,
-                                patterns,
-                            );
+                            count += Self::count_design_combinations(design,
+                                                                     new_remaining,
+                                                                     visited,
+                                                                     patterns);
                         }
                     }
-                }
+                },
                 None => {
                     break;
-                }
+                },
             }
         }
 
@@ -163,12 +156,11 @@ impl Designs {
         count
     }
 
-    fn is_design_possible(
-        design: &str,
-        current: Option<&str>,
-        visited: &mut HashSet<String>,
-        patterns: &Patterns,
-    ) -> bool {
+    fn is_design_possible(design: &str,
+                          current: Option<&str>,
+                          visited: &mut HashSet<String>,
+                          patterns: &Patterns)
+                          -> bool {
         let mut current = String::from(current.unwrap_or(""));
 
         if visited.contains(&current) {
@@ -180,7 +172,7 @@ impl Designs {
         for pattern in &patterns.patterns {
             // println!("pattern: {:?}", pattern);
             current.push_str(pattern);
-            //println!("New current: {:?} ", current);
+            // println!("New current: {:?} ", current);
 
             if current.len() < design.len() && design[..current.len()] == current {
                 if Self::is_design_possible(design, Some(&current), visited, patterns) {

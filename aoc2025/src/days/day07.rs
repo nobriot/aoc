@@ -1,7 +1,7 @@
-use std::{collections::HashMap, collections::HashSet, str::FromStr};
-
 use crate::input;
 use aoc_utils::Grid;
+use std::collections::{HashMap, HashSet};
+use std::str::FromStr;
 
 pub fn solve() -> (Option<usize>, Option<usize>) {
     let input = input::DAY_7_INPUT;
@@ -71,30 +71,18 @@ fn solve_part_2(grid: &Grid<char>) -> Option<usize> {
             if grid[down] == '^' {
                 let right = (down.0 + 1, down.1);
                 if grid.usize_point_within_bounds(right) {
-                    let power = if let Some(&p) = beams_power.get(&right) {
-                        p
-                    } else {
-                        0
-                    };
+                    let power = if let Some(&p) = beams_power.get(&right) { p } else { 0 };
                     new_beams.insert(right);
                     beams_power.insert(right, parent_power + power);
                 }
                 let left = (down.0 - 1, down.1);
                 if grid.usize_point_within_bounds(left) {
-                    let power = if let Some(&p) = beams_power.get(&left) {
-                        p
-                    } else {
-                        0
-                    };
+                    let power = if let Some(&p) = beams_power.get(&left) { p } else { 0 };
                     new_beams.insert(left);
                     beams_power.insert(left, parent_power + power);
                 }
             } else {
-                let power = if let Some(&p) = beams_power.get(&down) {
-                    p
-                } else {
-                    0
-                };
+                let power = if let Some(&p) = beams_power.get(&down) { p } else { 0 };
                 new_beams.insert(down);
                 beams_power.insert(down, parent_power + power);
             }

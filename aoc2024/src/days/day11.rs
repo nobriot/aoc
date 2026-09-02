@@ -33,14 +33,11 @@ struct Stones {
 
 impl Stones {
     pub fn new() -> Self {
-        Self {
-            stones: HashMap::new(),
-        }
+        Self { stones: HashMap::new() }
     }
+
     pub fn from_str(input: &str) -> Self {
-        let mut stones = Self {
-            stones: HashMap::new(),
-        };
+        let mut stones = Self { stones: HashMap::new() };
 
         for d in input.split(" ").filter_map(|s| s.trim().parse().ok()) {
             stones.update(d, 1);
@@ -57,10 +54,10 @@ impl Stones {
                 } else {
                     let _ = self.stones.insert(key, i + value);
                 }
-            }
+            },
             None => {
                 let _ = self.stones.insert(key, value);
-            }
+            },
         }
     }
 

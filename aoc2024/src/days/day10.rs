@@ -16,9 +16,7 @@ fn solve_part_1(grid: &Grid) -> Option<usize> {
     let start_positions = grid.get_number_positions(0);
     let mut count = 0;
     for (l, p) in start_positions {
-        count += grid
-            .find_trails_ends_from_position(l as isize, p as isize)
-            .len();
+        count += grid.find_trails_ends_from_position(l as isize, p as isize).len();
     }
     Some(count)
 }
@@ -39,10 +37,8 @@ struct Grid {
 
 impl Grid {
     fn from_str(input: &str) -> Self {
-        let data: Vec<Vec<u32>> = input
-            .lines()
-            .map(|l| l.chars().map(|c| c.to_digit(10).unwrap()).collect())
-            .collect();
+        let data: Vec<Vec<u32>> =
+            input.lines().map(|l| l.chars().map(|c| c.to_digit(10).unwrap()).collect()).collect();
         Self { data }
     }
 
@@ -60,18 +56,18 @@ impl Grid {
         let mut positions = Vec::new();
 
         self.data.iter().by_ref().enumerate().for_each(|(l, line)| {
-            line.iter()
-                .by_ref()
-                .enumerate()
-                .map(|(p, value)| {
-                    if *value == v {
-                        return Some((l, p));
-                    }
-                    None
-                })
-                .filter(|e| e.is_some())
-                .for_each(|e| positions.push(e.unwrap()));
-        });
+                                                 line.iter()
+                                                     .by_ref()
+                                                     .enumerate()
+                                                     .map(|(p, value)| {
+                                                         if *value == v {
+                                                             return Some((l, p));
+                                                         }
+                                                         None
+                                                     })
+                                                     .filter(|e| e.is_some())
+                                                     .for_each(|e| positions.push(e.unwrap()));
+                                             });
         positions
     }
 
@@ -87,12 +83,10 @@ impl Grid {
             return positions;
         }
 
-        const DIRECTIONS: [(isize, isize); 4] = [
-            (0, 1),  // Right
-            (1, 0),  // Down
-            (0, -1), // Left
-            (-1, 0), // Up
-        ];
+        const DIRECTIONS: [(isize, isize); 4] = [(0, 1),  // Right
+                                                 (1, 0),  // Down
+                                                 (0, -1), // Left
+                                                 (-1, 0)  /* Up */];
         for (dl, dp) in &DIRECTIONS {
             if let Some(next_gradient) = self.at(l + dl, p + dp) {
                 if next_gradient == current_gradient + 1 {
@@ -115,12 +109,10 @@ impl Grid {
         }
 
         let mut count = 0;
-        const DIRECTIONS: [(isize, isize); 4] = [
-            (0, 1),  // Right
-            (1, 0),  // Down
-            (0, -1), // Left
-            (-1, 0), // Up
-        ];
+        const DIRECTIONS: [(isize, isize); 4] = [(0, 1),  // Right
+                                                 (1, 0),  // Down
+                                                 (0, -1), // Left
+                                                 (-1, 0)  /* Up */];
         for (dl, dp) in &DIRECTIONS {
             if let Some(next_gradient) = self.at(l + dl, p + dp) {
                 if next_gradient == current_gradient + 1 {
