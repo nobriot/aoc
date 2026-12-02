@@ -9,4 +9,4 @@ name = "aoc_utils"
 path = "utils/lib.rs"
 
 [workspace]
-members = ["aoc2024", "aoc2025", "macros"]
+members = ["aoc2024", "aoc2025", "aoc2026", "macros"]

@@ -1,0 +1,18 @@
+[package]
+name = "aoc2026"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.100"
+
+[dependencies]
+clap = { version = "4.5.53", features = ["derive"] }
+# itertools = "0.14.0"
+# aoc_utils = { path = ".." }
+aoc_macros = { path = "../macros" }
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bench]]
+name = "benchmarks"
+harness = false

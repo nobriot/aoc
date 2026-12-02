@@ -91,6 +91,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "aoc2026"
+version = "1.0.0"
+dependencies = [
+ "aoc_macros",
+ "clap",
+ "criterion",
+]
+
+[[package]]
 name = "aoc_macros"
 version = "1.0.0"
 dependencies = [
