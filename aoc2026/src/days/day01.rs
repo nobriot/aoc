@@ -18,6 +18,7 @@ pub fn solve() -> (Option<usize>, Option<usize>) {
     sorted_ids.sort_unstable_by_key(|a| a.1);
 
     let part1 = sorted_ids.iter().rev().take(3).map(|(id, _)| *id).product();
+    let part2 = sorted_ids.iter().take(3).map(|(id, _)| *id).product();
 
-    (Some(part1), None)
+    (Some(part1), Some(part2))
 }
